@@ -1,0 +1,75 @@
+{
+  "finalUrl": "http://localhost:3000/",
+  "fetchTime": "2025-01-01T00:00:00.000Z",
+  "configSettings": {
+    "onlyCategories": ["performance", "accessibility", "best-practices", "seo"],
+    "formFactor": "desktop"
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "Performance",
+      "score": 0.72,
+      "auditRefs": [
+        { "id": "unused-javascript", "weight": 1 },
+        { "id": "first-contentful-paint", "weight": 1 }
+      ]
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "score": 0.9,
+      "auditRefs": [
+        { "id": "color-contrast", "weight": 1 }
+      ]
+    }
+  },
+  "audits": {
+    "unused-javascript": {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "description": "Remove unused JavaScript to reduce bytes consumed by network activity.",
+      "score": 0,
+      "scoreDisplayMode": "numeric",
+      "displayValue": "150 KiB",
+      "details": {
+        "type": "opportunity",
+        "headings": [],
+        "items": [
+          {
+            "url": "http://localhost:3000/_next/static/chunks/main-abc123.js",
+            "totalBytes": 153600,
+            "wastedBytes": 120000
+          }
+        ]
+      }
+    },
+    "first-contentful-paint": {
+      "id": "first-contentful-paint",
+      "title": "First Contentful Paint",
+      "description": "FCP marks the time at which the first text or image is painted.",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 800,
+      "displayValue": "0.8 s"
+    },
+    "color-contrast": {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "description": "Low-contrast text is difficult or impossible for many users to read.",
+      "score": 0,
+      "scoreDisplayMode": "binary",
+      "details": {
+        "type": "table",
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "selector": "body > main > p.intro"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

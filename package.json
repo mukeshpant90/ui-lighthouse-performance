@@ -1,0 +1,51 @@
+{
+  "name": "lighthouse-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for Google Lighthouse — full LHR, audit tools, Next.js mapping, Cursor fix prompts",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "lighthouse-mcp": "./build/index.js"
+  },
+  "files": [
+    "build",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x build/index.js",
+    "start": "node build/index.js",
+    "dev": "tsc -w",
+    "scan": "node build/index.js scan",
+    "pretest": "npm run build",
+    "test": "node --test build/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "lighthouse",
+    "performance",
+    "mcp",
+    "audit",
+    "next.js",
+    "cursor"
+  ],
+  "mcpName": "io.github.lighthouse-mcp/local",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "chrome-launcher": "^0.15.2",
+    "fast-glob": "^3.3.3",
+    "lighthouse": "^12.5.1",
+    "zod": "^3.25.76"
+  },
+  "overrides": {
+    "basic-ftp": ">=5.2.0",
+    "lodash-es": ">=4.17.23"
+  },
+  "devDependencies": {
+    "@types/node": "^20.4.5",
+    "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
